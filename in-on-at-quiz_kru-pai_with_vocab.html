@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kru Pai Classroom — In / On / At + Vocabulary Gate (30 ข้อ)</title>
+<style>
+  :root{
+    --bg:#f7fbff;
+    --primary:#0d47a1;
+    --accent:#1976d2;
+    --ink:#0b2545;
+    --muted:#6b8bb6;
+    --good:#2e7d32;
+    --bad:#c62828;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(13,71,161,.08);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);
+       background:linear-gradient(180deg,var(--bg),#eaf2ff 60%);min-height:100vh;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+         position:sticky;top:0;z-index:5;background:rgba(247,251,255,.75);
+         backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid #e3eefc;}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--primary);}
+  .brand .mark{width:38px;height:38px;border-radius:12px;background:var(--accent);
+               display:grid;place-items:center;color:#fff;box-shadow:var(--shadow);font-weight:900;}
+  .container{max-width:980px;margin:26px auto;padding:0 16px 60px;}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:18px 0;}
+  h1,h2,h3{margin:8px 0 14px} h1{font-size:clamp(24px,3.2vw,34px);color:var(--primary)}
+  h2{font-size:clamp(20px,2.4vw,26px);color:var(--accent)} p{line-height:1.6}
+  label{display:block;margin:10px 0;padding:12px 14px;border:1.5px solid #e5efff;border-radius:12px;cursor:pointer;font-size:18px}
+  input[type="radio"]{accent-color:var(--accent);transform:scale(1.2);margin-right:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;border:0;
+       background:var(--primary);color:#fff;font-weight:700;box-shadow:0 8px 18px rgba(13,71,161,.18);cursor:pointer;transition:transform .05s ease;font-size:16px}
+  .btn:active{transform:translateY(1px)} .btn.secondary{background:var(--accent)} .btn.ghost{background:#fff;color:var(--primary);border:2px solid #cfe3ff}
+  .btn.danger{background:var(--bad)} .btn.good{background:var(--good)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap}
+  .muted{color:var(--muted);font-size:14px} .big{font-size:20px} .center{text-align:center}
+  .hidden{display:none !important}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#e9f2ff;border:1px solid #cfe3ff;color:var(--primary);
+         padding:8px 12px;border-radius:999px;font-weight:600;}
+  .scoreboard{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e9f2ff;border:1px solid #cfe3ff;border-radius:14px;
+              padding:10px 14px;margin-bottom:10px;font-weight:700;color:var(--primary)}
+  .question{font-size:20px;margin-bottom:8px}
+  .footer-note{text-align:center;color:#90a4d4;margin-top:22px;font-size:14px}
+  .grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+  @media (min-width:860px){.grid-2{grid-template-columns:1.1fr .9fr}}
+  .list{margin:0;padding-left:18px} .list li{margin:6px 0}
+  .pill{display:inline-block;background:#e9f2ff;border:1px solid #cfe3ff;color:var(--primary);
+        padding:4px 10px;border-radius:999px;font-size:13px;margin-right:6px}
+  table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid #e3eefc}
+  th,td{padding:10px 12px;border-bottom:1px solid #eaf2ff}
+  th{background:#e9f2ff;color:var(--primary);text-align:left}
+  tr:last-child td{border-bottom:none}
+  .vocab-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.vocab-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark">KP</div>
+    <div>
+      Kru Pai Classroom<br/><span class="muted">In / On / At — Grammar Game + Vocabulary Gate</span>
+    </div>
+  </div>
+  <div class="badge">โทนสี: ฟ้า–น้ำเงิน | ไม่มีเสียง</div>
+</header>
+
+<div class="container">
+
+  <!-- START -->
+  <section id="screen-start" class="card">
+    <h1 class="center">🐧 เกม In / On / At 🐱</h1>
+    <p class="center big">กรอกชื่อ → ทบทวนคำศัพท์ 60 คำ → สรุปกฎ → ทำแบบทดสอบ 30 ข้อ</p>
+    <div class="card">
+      <label>ชื่อผู้เล่น
+        <input id="playerName" type="text" placeholder="เช่น Nam, Mint, Top" style="width:100%;padding:12px 14px;margin-top:6px;border-radius:12px;border:1.5px solid #cfe3ff;font-size:18px">
+      </label>
+      <div class="toolbar">
+        <button class="btn secondary" onclick="goVocab()">ไปหน้าทบทวนคำศัพท์ (60 คำ)</button>
+      </div>
+    </div>
+    <div class="footer-note">© Kru Pai Classroom • ออกแบบเพื่อเด็กประถม–มัธยมต้น</div>
+  </section>
+
+  <!-- VOCAB GATE -->
+  <section id="screen-vocab" class="card hidden">
+    <h2>📖 Vocabulary Gate — คำศัพท์ที่ควรรู้ (60 คำ)</h2>
+    <p class="muted">*คำอ่านไทยเป็นการถอดเสียงโดยประมาณ เพื่อช่วยให้ออกเสียงง่ายขึ้น</p>
+    <div class="vocab-grid">
+      <div class="card">
+        <table>
+          <thead><tr><th>English</th><th>คำอ่านไทย</th><th>คำแปล</th></tr></thead>
+          <tbody id="vocabCol1"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>English</th><th>คำอ่านไทย</th><th>คำแปล</th></tr></thead>
+          <tbody id="vocabCol2"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn ghost" onclick="backToStart()">ย้อนกลับ</button>
+      <button class="btn" onclick="goRules()">ไปสรุปกฎ In / On / At</button>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="screen-rules" class="card hidden">
+    <h2>📘 สรุปการใช้ in / on / at (ย่อ)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📚 in</h3>
+        <ul class="list">
+          <li>ช่วงเวลา “ยาว”: <b>in</b> 1999, in June, in the morning</li>
+          <li>สถานที่มีขอบเขต/ภายใน: <b>in</b> a room, in Bangkok</li>
+          <li>ยานพาหนะปิด/มีพื้นที่: <b>in</b> a car, in a taxi</li>
+        </ul>
+        <p class="muted">จำง่าย: “<b>in</b> = ข้างใน/ช่วงยาว”</p>
+      </div>
+      <div class="card">
+        <h3>🖼️ on</h3>
+        <ul class="list">
+          <li>วัน/วันที่: <b>on</b> Monday, on 5 May</li>
+          <li>ผิว/พื้นผิว: <b>on</b> the table, on the wall</li>
+          <li>ยานพาหนะที่ “ขึ้นบน”: <b>on</b> a bus, on a plane, on a bike</li>
+        </ul>
+        <p class="muted">จำง่าย: “<b>on</b> = บน/วัน”</p>
+      </div>
+      <div class="card">
+        <h3>⏰ at</h3>
+        <ul class="list">
+          <li>เวลา “จุด”: <b>at</b> 7:30, at noon, at night</li>
+          <li>จุด/สถานที่เฉพาะ: <b>at</b> the door, at school</li>
+          <li>งาน/กิจกรรม: <b>at</b> the party, at a concert</li>
+        </ul>
+        <p class="muted">จำง่าย: “<b>at</b> = จุด/สถานที่เฉพาะ”</p>
+      </div>
+      <div class="card">
+        <h3>🌍 เคล็ดลับ</h3>
+        <ul class="list">
+          <li>วันใช้ <b>on</b> • เวลา(จุด)ใช้ <b>at</b> • เดือน/ปี/ช่วงยาวใช้ <b>in</b></li>
+          <li>ในพื้นที่ปิด/เมือง/ประเทศ → <b>in</b></li>
+          <li>บนพื้นผิว/อุปกรณ์/หน้าจอ → <b>on</b></li>
+          <li>จุดนัด/สถานที่เฉพาะ → <b>at</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" onclick="backToStart()">ย้อนกลับ</button>
+      <button class="btn" onclick="startQuiz()">เริ่มเล่นเกม 30 ข้อ</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="scoreboard">
+      <div>ผู้เล่น: <span id="playerLabel">-</span></div>
+      <div>ข้อ: <span id="qIndex">1</span>/<span id="qTotal">30</span></div>
+    </div>
+    <div class="card">
+      <div class="question" id="qText">❓ ...</div>
+      <div id="options"></div>
+      <div class="toolbar" style="margin-top:8px">
+        <button class="btn secondary" onclick="nextQuestion()">ถัดไป</button>
+      </div>
+      <div class="muted">* เลือกคำตอบก่อน แล้วกด “ถัดไป”</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" onclick="confirmQuit()">กลับหน้าแรก</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="card hidden">
+    <h2 class="center">🎉 สรุปคะแนน 🏆</h2>
+    <div class="card center">
+      <p class="big">คะแนนของ <b id="playerFinal">-</b></p>
+      <p class="big">ได้ <b id="scoreNum">0</b> / <b id="scoreDen">30</b>  (<b id="scorePct">0%</b>)</p>
+      <p id="passNote" class="big" style="font-weight:800;color:var(--good)">ผ่าน 🌟</p>
+      <p id="failNote" class="big hidden" style="font-weight:800;color:var(--bad)">ยังไม่ผ่าน (เกณฑ์ 80%) 💪</p>
+    </div>
+    <div class="toolbar center" style="justify-content:center;margin-top:6px">
+      <button class="btn" onclick="retryQuiz()">เริ่มทดสอบใหม่</button>
+      <button class="btn ghost" onclick="backToStart()">กลับหน้าแรก</button>
+      <button id="viewAnsBtn" class="btn danger hidden" onclick="showAnswers()">ดูเฉลย</button>
+    </div>
+    <p class="muted center" id="attemptInfo"></p>
+    <p class="muted center">🌟 สู้ ๆ นะ! ทำได้แน่นอน 🌟</p>
+  </section>
+
+  <!-- ANSWERS -->
+  <section id="screen-answers" class="card hidden">
+    <h2>📗 เฉลย In / On / At (30 ข้อ)</h2>
+    <ol id="answerList"></ol>
+    <div class="toolbar">
+      <button class="btn" onclick="backToStart()">กลับหน้าแรก</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const PASS_RATE = 0.80;
+let player = "";
+let current = 0;
+let selections = [];
+let attemptsMade = 0;   // จำนวนรอบที่ทำเสร็จ
+let everFailed = false; // เคยไม่ผ่านไหม
+
+// ตัวเลือกคงที่ทุกข้อ
+const OPTIONS = ["in","on","at"];
+
+// Vocabulary 60 คำ (2 คำ/ข้อ) — English, ThaiPronounce, ThaiMeaning
+const VOCABS = [
+  ["class","คลาส","ชั้นเรียน"], ["Monday","มันเดย์","วันจันทร์"],
+  ["party","ปาร์ตี","งานเลี้ยง"], ["evening","อีฟนิ่ง","ตอนเย็น"],
+  ["birthday","เบิร์ธเดย์","วันเกิด"], ["June","จูน","เดือนมิถุนายน"],
+  ["live","ลิฟ","อาศัยอยู่"], ["Bangkok","แบงค็อก","กรุงเทพฯ"],
+  ["phone","โฟน","โทรศัพท์"], ["table","เทเบิล","โต๊ะ"],
+  ["usually","ยูชัวลี","มักจะ"], ["o'clock","โอ'คล็อก","โมงตรง"],
+  ["picture","พิกเชอร์","รูปภาพ"], ["wall","วอลล์","ผนัง"],
+  ["meet","มีต","พบกัน"], ["station","สเตชัน","สถานี"],
+  ["play","เพลย์","เล่น"], ["afternoon","อัฟเทอะนูน","ตอนบ่าย"],
+  ["meeting","มีตทิง","การประชุม"], ["Friday","ฟรายเดย์","วันศุกร์"],
+  ["wait","เวต","รอ"], ["bus stop","บัส สต็อป","ป้ายรถเมล์"],
+  ["fish","ฟิช","ปลา"], ["river","ริเวอร์","แม่น้ำ"],
+  ["note","โน้ต","บันทึก/โน้ต"], ["board","บอร์ด","กระดาน"],
+  ["see you","ซี ยู","แล้วพบกัน"], ["night","ไนต์","กลางคืน"],
+  ["arrive","อะไรว์ฟ","มาถึง"], ["airport","แอร์พอร์ต","สนามบิน"],
+  ["born","บอร์น","เกิด"], ["year","เยียร์","ปี"],
+  ["books","บุ๊คส์","หนังสือ"], ["shelf","เชลฟ์","ชั้นวาง"],
+  ["parents","แพเร็นต์ส","พ่อแม่"], ["hospital","ฮอสพิเทิล","โรงพยาบาล"],
+  ["test","เทสต์","การทดสอบ"], ["morning","มอร์นิง","ตอนเช้า"],
+  ["cat","แคท","แมว"], ["sofa","โซฟา","โซฟา"],
+  ["meet","มีต","พบ"], ["gate","เกต","ประตูทางเข้า"],
+  ["flowers","ฟลาวเออร์ส","ดอกไม้"], ["spring","สปริง","ฤดูใบไม้ผลิ"],
+  ["kids","คิดส์","เด็ก ๆ"], ["playground","เพลย์กราวนด์","สนามเด็กเล่น"],
+  ["news","นิวส์","ข่าว"], ["TV","ทีวี","โทรทัศน์"],
+  ["lunch","ลันช์","มื้อกลางวัน"], ["noon","นูน","เที่ยงวัน"],
+  ["keys","คีย์ส","กุญแจ"], ["bag","แบ็ก","กระเป๋า"],
+  ["schedule","สเคดจูล","ตารางเวลา"], ["website","เว็บไซท์","เว็บไซต์"],
+  ["works","เวิร์กส์","ทำงาน"], ["once a week","วันซะ วีค","สัปดาห์ละครั้ง"],
+  ["arrived","อะไรว์ฟด์","มาถึงแล้ว"], ["city","ซิตี","เมือง"],
+  ["concert","คอนเสิร์ต","คอนเสิร์ต"], ["Saturday","แซทเทอะเดย์","วันเสาร์"]
+];
+
+// 30 ข้อ พร้อมคำตอบ in/on/at
+const questions = [
+  {text:"We have class ___ Monday.", answer:"on"},
+  {text:"The party starts ___ 7 p.m.", answer:"at"},
+  {text:"My birthday is ___ June.", answer:"in"},
+  {text:"He lives ___ Bangkok.", answer:"in"},
+  {text:"Put your phone ___ the table.", answer:"on"},
+  {text:"I usually get up ___ 6:30.", answer:"at"},
+  {text:"The picture is ___ the wall.", answer:"on"},
+  {text:"They met ___ the station.", answer:"at"},
+  {text:"We play football ___ the afternoon.", answer:"in"},
+  {text:"The meeting is ___ Friday morning.", answer:"on"},
+  {text:"She is waiting ___ the bus stop.", answer:"at"},
+  {text:"There are many fish ___ the river.", answer:"in"},
+  {text:"I wrote the note ___ the board.", answer:"on"},
+  {text:"See you ___ night.", answer:"at"},
+  {text:"We arrived ___ the airport early.", answer:"at"},
+  {text:"He was born ___ 2010.", answer:"in"},
+  {text:"The books are ___ the shelf.", answer:"on"},
+  {text:"My parents work ___ a hospital.", answer:"at"},
+  {text:"We have a test ___ the morning.", answer:"in"},
+  {text:"The cat is sleeping ___ the sofa.", answer:"on"},
+  {text:"Let's meet ___ the gate.", answer:"at"},
+  {text:"The flowers bloom ___ spring.", answer:"in"},
+  {text:"The kids are playing ___ the playground.", answer:"in"},
+  {text:"I saw the news ___ TV.", answer:"on"},
+  {text:"Lunch break is ___ noon.", answer:"at"},
+  {text:"She left her keys ___ her bag.", answer:"in"},
+  {text:"The schedule is ___ the website.", answer:"on"},
+  {text:"He works ___ night once a week.", answer:"at"},
+  {text:"We arrived ___ the city late at night.", answer:"in"},
+  {text:"The concert is ___ Saturday.", answer:"on"}
+];
+
+function $(id){return document.getElementById(id)}
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function switchTo(ids){["screen-start","screen-vocab","screen-rules","screen-quiz","screen-result","screen-answers"].forEach(hide); ids.forEach(show);}
+function backToStart(){switchTo(["screen-start"]);}
+
+function goVocab(){
+  const half = Math.ceil(VOCABS.length/2);
+  const col1 = VOCABS.slice(0, half);
+  const col2 = VOCABS.slice(half);
+  $("vocabCol1").innerHTML = col1.map(([en,thp,thm])=>`<tr><td>${en}</td><td>${thp}</td><td>${thm}</td></tr>`).join("");
+  $("vocabCol2").innerHTML = col2.map(([en,thp,thm])=>`<tr><td>${en}</td><td>${thp}</td><td>${thm}</td></tr>`).join("");
+  switchTo(["screen-vocab"]);
+}
+
+function goRules(){
+  const n = $("playerName").value.trim();
+  player = n || "Player";
+  $("playerLabel").textContent = player;
+  switchTo(["screen-rules"]);
+}
+
+function startQuiz(){
+  selections = Array(questions.length).fill(null);
+  current = 0;
+  $("playerLabel").textContent = player;
+  $("qTotal").textContent = questions.length;
+  renderQuestion();
+  switchTo(["screen-quiz"]);
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  $("qIndex").textContent = current + 1;
+  $("qText").innerHTML = "❓ " + q.text.replace("___", "<b>___</b>");
+  $("options").innerHTML = OPTIONS.map(opt=>{
+    const id = `q${current}_${opt}`;
+    const checked = selections[current]===opt ? "checked" : "";
+    return `<label><input type="radio" name="q${current}" id="${id}" value="${opt}" ${checked}> ${opt}</label>`;
+  }).join("");
+}
+
+function nextQuestion(){
+  const radios = document.querySelectorAll(`input[name="q${current}"]`);
+  let chosen = null;
+  radios.forEach(r=>{ if(r.checked) chosen = r.value; });
+  if(chosen===null){
+    alert("โปรดเลือกคำตอบก่อนนะจ๊ะ");
+    return;
+  }
+  selections[current] = chosen;
+  if(current < questions.length - 1){
+    current++; renderQuestion();
+  }else{
+    finishQuiz();
+  }
+}
+
+function finishQuiz(){
+  let correct = 0;
+  selections.forEach((ans,i)=>{ if(ans===questions[i].answer) correct++; });
+  const pct = Math.round((correct/questions.length)*100);
+  const passed = (correct/questions.length) >= PASS_RATE;
+
+  attemptsMade += 1;
+  if(!passed){ everFailed = true; }
+
+  $("playerFinal").textContent = player;
+  $("scoreNum").textContent = correct;
+  $("scoreDen").textContent = questions.length;
+  $("scorePct").textContent = pct + "%";
+  $("passNote").classList.toggle("hidden", !passed);
+  $("failNote").classList.toggle("hidden", passed);
+
+  // RULE:
+  // 1) ถ้าครั้งแรก "ผ่าน" -> ดูเฉลยได้เลย
+  // 2) ถ้าครั้งแรก "ไม่ผ่าน" -> ต้องทำครบอีก 1 ครั้ง (ครั้งที่ 2 ผ่านหรือไม่ก็ได้) ถึงจะดูเฉลยได้
+  let canView = false;
+  if(attemptsMade === 1 && passed){
+    canView = true;
+  } else if (everFailed && attemptsMade >= 2){
+    canView = true;
+  }
+
+  $("viewAnsBtn").classList.toggle("hidden", !canView);
+
+  $("attemptInfo").textContent = canView
+    ? (attemptsMade===1 && passed
+        ? "ผ่านตั้งแต่ครั้งแรก — สามารถกดดูเฉลยได้เลย"
+        : `พยายามแล้ว ${attemptsMade} ครั้ง (เคยไม่ผ่าน) — ตอนนี้กดดูเฉลยได้`)
+    : (attemptsMade===1 && !passed
+        ? "ยังดูเฉลยไม่ได้ — ลองทำใหม่อีกครั้งก่อนนะ"
+        : "ยังดูเฉลยไม่ได้");
+
+  switchTo(["screen-result"]);
+}
+
+function retryQuiz(){
+  startQuiz(); // คง attemptsMade / everFailed ตามกติกา
+}
+
+function confirmQuit(){
+  if(confirm("ยืนยันกลับหน้าแรกไหม? คำตอบที่ทำไว้จะไม่ถูกบันทึก")) backToStart();
+}
+
+function showAnswers(){
+  const ol = $("answerList");
+  ol.innerHTML = "";
+  questions.forEach((q,idx)=>{
+    const li = document.createElement("li");
+    li.style.margin="8px 0";
+    const user = selections[idx] ?? "(ยังไม่ได้เลือก)";
+    const ok = user===q.answer;
+    li.innerHTML = `${q.text.replace("___", "<b>"+q.answer+"</b>")} <br>
+      <span class="${ok?'':'muted'}">คำตอบของคุณ: <b style="color:${ok?'var(--good)':'var(--bad)'}">${user}</b></span>`;
+    ol.appendChild(li);
+  });
+  switchTo(["screen-answers"]);
+}
+</script>
+</body>
+</html>
